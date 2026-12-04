@@ -785,3 +785,82 @@ class WebsitePage(models.Model):
             print(f"website id={site.id} name={site.name!r} domain={site.domain!r}")
         print(f"Pages unblocked (website_indexed=True): {len(blocked)}")
         return True
+
+    @api.model
+    def _quote_manage_ui_diagnose_homepage_seo(self):
+        """Read-only summary for production shells / support (stdout only)."""
+        Website = self.env["website"].sudo()
+        Page = self.sudo().with_context(active_test=False)
+        ICP = self.env["ir.config_parameter"].sudo()
+
+        print("=== HOMEPAGE SEO DIAGNOSE (read-only) ===")
+        print(f"web.base.url={ICP.get_param('web.base.url')!r}")
+        for site in Website.search([]):
+            indexable = site._is_indexable_url("https://www.reware-project.com/")
+            print(
+                f"website id={site.id} domain={site.domain!r} "
+                f"homepage_url={site.homepage_url!r} indexable_www={indexable}"
+            )
+        for url in ("/", "/home-reware"):
+            pages = Page.search([("url", "=", url)])
+            print(f"pages url={url!r}: count={len(pages)}")
+            for p in pages:
+                print(
+                    f"  id={p.id} website_id={p.website_id.id} "
+                    f"indexed={p.website_indexed} published={p.is_published}"
+                )
+        rewrites = self.env["website.rewrite"].sudo().search([
+            ("url_from", "in", ("/home-reware",)),
+        ])
+        print(f"rewrites from /home-reware: {len(rewrites)}")
+        for r in rewrites:
+            print(f"  {r.redirect_type} -> {r.url_to!r} active={r.active}")
+        print("=== END DIAGNOSE ===")
+
+    @api.model
+    def _quote_manage_ui_repair_homepage_seo(self):
+        """Fix homepage noindex flags, legacy /home-reware duplicate, stale qweb head cache."""
+        Website = self.env["website"].sudo()
+        Page = self.sudo().with_context(active_test=False)
+        Rewrite = self.env["website.rewrite"].sudo()
+
+        self._quote_manage_ui_diagnose_homepage_seo()
+        self._quote_manage_ui_fix_homepage_view()
+        self._quote_manage_ui_ensure_google_indexable()
+
+        legacy_urls = ("/home-reware", "/-1")
+        dupes = Page.search([("url", "in", list(legacy_urls))])
+        if dupes:
+            dupes.write({"is_published": False, "website_indexed": False})
+            print(f"Unpublished legacy homepage duplicate page(s): {len(dupes)}")
+
+        rewrite = Rewrite.search([
+            ("url_from", "=", "/home-reware"),
+            ("redirect_type", "=", "301"),
+        ], limit=1)
+        if not rewrite:
+            Rewrite.create({
+                "name": "SEO: canonical homepage (home-reware -> /)",
+                "redirect_type": "301",
+                "url_from": "/home-reware",
+                "url_to": "/",
+            })
+            print("Created 301 redirect /home-reware -> /")
+        else:
+            rewrite.write({"active": True, "url_to": "/"})
+
+        for home in Page.search([("url", "=", "/")]):
+            title = (home.website_meta_title or "").strip()
+            home.write({"website_indexed": False})
+            vals = {"website_indexed": True}
+            if title:
+                vals["website_meta_title"] = title
+            home.write(vals)
+            view = home.view_id.sudo()
+            if view:
+                view.write({"name": view.name})
+
+        Website.search([])._quote_clear_website_menu_template_cache()
+        self.env.registry.clear_cache()
+        print("Homepage SEO repair done — verify / has no robots noindex.")
+        return True
