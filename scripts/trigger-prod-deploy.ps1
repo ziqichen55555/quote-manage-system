@@ -10,6 +10,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+$Gh = & (Join-Path $PSScriptRoot "resolve-gh.ps1")
 
 function Fail([string]$msg) {
     Write-Host "ERROR: $msg" -ForegroundColor Red
@@ -32,7 +33,7 @@ function ConvertFrom-GhJsonArray {
 }
 
 function Get-LatestDeployRun {
-    $raw = gh run list --workflow="Deploy production" --limit 1 `
+    $raw = & $Gh run list --workflow="Deploy production" --limit 1 `
         --json databaseId,url,status,displayTitle 2>&1 | Out-String
     $items = ConvertFrom-GhJsonArray $raw.Trim()
     if ($items.Count -lt 1) {
@@ -42,7 +43,7 @@ function Get-LatestDeployRun {
 }
 
 # Block if another prod job is already running
-$listRaw = gh run list --limit 20 --json status,name,databaseId,url 2>&1 | Out-String
+$listRaw = & $Gh run list --limit 20 --json status,name,databaseId,url 2>&1 | Out-String
 $allRuns = ConvertFrom-GhJsonArray $listRaw.Trim()
 $running = @($allRuns | Where-Object {
     $_.status -in @("queued", "in_progress", "pending", "waiting") -and
@@ -68,7 +69,7 @@ if ($ConfirmDeploy -ne "DEPLOY") {
 }
 
 Write-Host "Starting Deploy production (confirm_deploy=DEPLOY)..."
-gh workflow run "Deploy production" --ref main -f confirm_deploy=DEPLOY
+& $Gh workflow run "Deploy production" --ref main -f confirm_deploy=DEPLOY
 
 $run = $null
 foreach ($attempt in 1..12) {

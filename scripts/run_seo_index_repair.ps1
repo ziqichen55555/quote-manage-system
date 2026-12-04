@@ -12,6 +12,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
+$Gh = & (Join-Path $PSScriptRoot "resolve-gh.ps1")
 
 function Invoke-PublicCheck([string]$Label) {
     & (Join-Path $PSScriptRoot "check_seo_index_situation.ps1") -Label $Label
@@ -35,10 +36,10 @@ if (-not $SkipDeploy) {
     if ($deployScriptExit -ne 0) {
         exit $deployScriptExit
     }
-    $run = gh run list --workflow="Deploy production" --limit 1 --json databaseId,status | ConvertFrom-Json
+    $run = & $Gh run list --workflow="Deploy production" --limit 1 --json databaseId,status | ConvertFrom-Json
     if ($run -and $run.databaseId -and $run.status -ne "completed") {
         Write-Host "Waiting for deploy run $($run.databaseId)..."
-        gh run watch $run.databaseId --exit-status
+        & $Gh run watch $run.databaseId --exit-status
         if ($LASTEXITCODE -ne 0) {
             Write-Host "Deploy failed." -ForegroundColor Red
             exit $LASTEXITCODE
@@ -55,7 +56,7 @@ $after = Invoke-PublicCheck "after"
 if ($after -ne 0 -and $RunProdShellIfNeeded) {
     Write-Host ""
     Write-Host "Step 4: Odoo shell repair on production" -ForegroundColor Cyan
-    $active = gh run list --limit 15 --json status,name | ConvertFrom-Json | Where-Object {
+    $active = & $Gh run list --limit 15 --json status,name | ConvertFrom-Json | Where-Object {
         $_.status -in @("queued", "in_progress", "pending", "waiting") -and
         $_.name -match "Deploy production|Repair production|Run Odoo shell"
     }
@@ -63,12 +64,12 @@ if ($after -ne 0 -and $RunProdShellIfNeeded) {
         Write-Host "Blocked: production job already running." -ForegroundColor Yellow
         exit $after
     }
-    gh workflow run "Run Odoo shell on production" --ref main `
+    & $Gh workflow run "Run Odoo shell on production" --ref main `
         -f script=fix_seo_homepage_index_shell.py -f confirm_apply=APPLY
     Start-Sleep -Seconds 6
-    $shellRun = gh run list --workflow="Run Odoo shell on production" --limit 1 --json databaseId | ConvertFrom-Json
+    $shellRun = & $Gh run list --workflow="Run Odoo shell on production" --limit 1 --json databaseId | ConvertFrom-Json
     if ($shellRun.databaseId) {
-        gh run watch $shellRun.databaseId --exit-status
+        & $Gh run watch $shellRun.databaseId --exit-status
     }
     Start-Sleep -Seconds 30
     Write-Host ""
