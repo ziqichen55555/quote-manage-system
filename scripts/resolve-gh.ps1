@@ -1,5 +1,7 @@
 # Resolve GitHub CLI: PATH, then repo-local portable install (.tools/gh).
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot "ensure-toolchain-path.ps1")
+
 $cmd = Get-Command gh -ErrorAction SilentlyContinue
 if ($cmd) {
     return $cmd.Source

@@ -10,6 +10,7 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
+. (Join-Path $PSScriptRoot "ensure-toolchain-path.ps1")
 $Gh = & (Join-Path $PSScriptRoot "resolve-gh.ps1")
 
 function Fail([string]$msg) {

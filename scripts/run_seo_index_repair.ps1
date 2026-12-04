@@ -12,6 +12,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $Root = Split-Path -Parent $PSScriptRoot
+. (Join-Path $PSScriptRoot "ensure-toolchain-path.ps1")
 $Gh = & (Join-Path $PSScriptRoot "resolve-gh.ps1")
 
 function Invoke-PublicCheck([string]$Label) {
