@@ -20,7 +20,7 @@ class ProductPublicCategory(models.Model):
         self.ensure_one()
         name = (self.name or "").strip()
         templates = {
-            "Laptops": "Refurbished & Second-Hand Laptops Australia | Re-Ware",
+            "Laptops": "Refurbished & Second-Hand Laptops Perth | Re-Ware",
             "Desktops & Mini PCs": "Refurbished Desktops & Second-Hand PCs | Re-Ware",
             "Monitors & Displays": "Refurbished Monitors & Displays | Re-Ware Shop",
         }

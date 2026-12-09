@@ -156,6 +156,8 @@
                     <a href="/secure-data-destruction">Data destruction</a>
                     <span class="mx-2">·</span>
                     <a href="/refurbished-computers-perth">Refurbished computers</a>
+                    ·
+                    <a href="/second-hand-laptops-perth">Second-hand laptops Perth</a>
                     <span class="mx-2">·</span>
                     <a href="/corporate-it-equipment-recycling">Corporate recycling</a>
                     <span class="mx-2">·</span>
@@ -836,10 +838,55 @@
                                     <li>3-month limited warranty and <a href="/returns">returns policy</a></li>
                                     <li>Lower e-waste impact than buying new</li>
                                 </ul>
+                                <h2 class="mb-3">Second-hand laptops in Perth</h2>
+                                <p class="rw-about-body mb-4">Looking specifically for <a href="/second-hand-laptops-perth">second-hand laptops in Perth</a>? Browse our <a href="/shop/category/laptops-6">refurbished laptop category</a> for ex-lease ThinkPad, Dell and HP stock ready to ship from WA.</p>
                                 <p class="rw-about-body mb-4">Browse in-stock devices in our online shop — categories include laptops, desktops, monitors, docks and more.</p>
                                 <div class="d-flex flex-wrap gap-3">
                                     <a href="/shop" class="rw-btn-coral-red">Shop now</a>
+                                    <a href="/shop/category/laptops-6" class="rw-btn-outline-dark">Shop laptops</a>
                                     <a href="/contactus" class="rw-btn-outline-dark">Ask a question</a>
+                                </div>
+                            </div>
+                        </section>
+                        <t t-call="quote_manage_ui.s_rw_newsletter"/>
+                    </div>
+                </t>
+            </t>
+        </field>
+    </record>
+
+    <record id="second_hand_laptops_perth_page" model="website.page" forcecreate="True">
+        <field name="name">Second-Hand Laptops Perth</field>
+        <field name="url">/second-hand-laptops-perth</field>
+        <field name="type">qweb</field>
+        <field name="is_published">True</field>
+        <field name="website_indexed">True</field>
+        <field name="key">quote_manage_ui.second_hand_laptops_perth_page</field>
+        <field name="arch" type="xml">
+            <t name="Second-Hand Laptops Perth" t-name="quote_manage_ui.second_hand_laptops_perth_page">
+                <t t-call="website.layout">
+                    <div id="wrap" class="oe_structure oe_empty rw-site">
+                        <section class="s_rw_page_hero rw-page-hero" data-name="Re-Ware Page Hero" data-snippet="s_rw_page_hero">
+                            <div class="container">
+                                <p class="rw-eyebrow mb-3">Perth · Shop</p>
+                                <h1 class="mb-3">Second-hand laptops in Perth.</h1>
+                                <p class="lead">Ex-lease ThinkPad, Dell and HP notebooks — tested, graded and warranty-backed by Re-Ware. Buy online and ship Australia-wide from Western Australia.</p>
+                            </div>
+                        </section>
+                        <section class="rw-section rw-bg-cream">
+                            <div class="container rw-container-narrow">
+                                <h2 class="mb-3">Why buy second-hand from Re-Ware</h2>
+                                <ul class="rw-about-body mb-4">
+                                    <li>Business-grade ex-lease stock (not mystery private sales)</li>
+                                    <li>Professional wipe, grading and a 3-month limited warranty</li>
+                                    <li>Clear specs on each listing — RAM, SSD, battery where available</li>
+                                    <li>Based at 102 Edward St, Perth — serving WA and national delivery</li>
+                                </ul>
+                                <h2 class="mb-3">Shop refurbished laptops now</h2>
+                                <p class="rw-about-body mb-4">Start in our <a href="/shop/category/laptops-6">laptops category</a>, or browse all <a href="/refurbished-computers-perth">refurbished computers in Perth</a>. Need a bulk order for a school or workplace? <a href="/contactus">Contact Re-Ware</a>.</p>
+                                <div class="d-flex flex-wrap gap-3">
+                                    <a href="/shop/category/laptops-6" class="rw-btn-coral-red">Shop second-hand laptops</a>
+                                    <a href="/shop" class="rw-btn-outline-dark">All shop stock</a>
                                 </div>
                             </div>
                         </section>
