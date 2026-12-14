@@ -286,14 +286,16 @@ class WebsiteSale(website_sale_controller.WebsiteSale):
             )
         )
         if not cat_record:
+            # CTR target: GSC query "refurbished laptop perth" (impressions, 0 clicks).
             res.update({
                 "title": (
-                    "Refurbished & Second-Hand Computers Perth | Re-Ware Shop"
+                    "Refurbished Laptops Perth | Second-Hand Computers | Re-Ware Shop"
                 ),
                 "website_meta_description": (
-                    "Shop refurbished and second-hand computers in Perth at Re-Ware "
-                    "(reware-project.com): ex-lease laptops, desktops, monitors and "
-                    "accessories. Graded, tested, warranty — delivery Australia-wide."
+                    "Buy refurbished laptops in Perth from Re-Ware — ex-lease "
+                    "ThinkPad, Dell and HP, tested with warranty. Second-hand "
+                    "computers, monitors and docks. Shop online, Australia-wide "
+                    "from WA."
                 ),
             })
             in_stock = self._quote_seo_in_stock_products(limit=8)

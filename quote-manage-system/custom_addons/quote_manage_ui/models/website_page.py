@@ -593,19 +593,20 @@ class WebsitePage(models.Model):
                     "Refurbished Computers Perth | Ex-Lease Laptops & PCs | Re-Ware"
                 ),
                 "website_meta_description": (
-                    "Shop refurbished and second-hand computers in Perth — "
-                    "graded ex-lease laptops, desktops and monitors with "
-                    "warranty. Re-Ware delivers Australia-wide."
+                    "Refurbished computers Perth — graded ex-lease laptops, "
+                    "desktops and monitors with warranty. Shop refurbished "
+                    "laptops and PCs at Re-Ware, delivery Australia-wide."
                 ),
             },
             "/second-hand-laptops-perth": {
+                # Match GSC: "refurbished laptop perth" + "refurbished computers perth"
                 "website_meta_title": (
-                    "Second-Hand Laptops Perth | Ex-Lease ThinkPad & Dell | Re-Ware"
+                    "Refurbished Laptops Perth | Second-Hand Ex-Lease ThinkPad & Dell"
                 ),
                 "website_meta_description": (
-                    "Buy second-hand and refurbished laptops in Perth — "
-                    "ex-lease ThinkPad, HP and Dell, tested with warranty. "
-                    "Shop Re-Ware online, shipped Australia-wide from WA."
+                    "Refurbished laptop Perth stock — second-hand ex-lease "
+                    "ThinkPad, HP and Dell, graded and warranty-backed. Shop "
+                    "Re-Ware online, shipped Australia-wide from WA."
                 ),
             },
             "/corporate-it-equipment-recycling": {
@@ -674,12 +675,12 @@ class WebsitePage(models.Model):
         cat_seo = {
             "Laptops": {
                 "website_meta_title": (
-                    "Refurbished & Second-Hand Laptops Perth | Re-Ware Shop"
+                    "Refurbished Laptops Perth | Second-Hand Laptops | Re-Ware Shop"
                 ),
                 "website_meta_description": (
-                    "Ex-lease and second-hand laptops in Perth — ThinkPad, HP, "
-                    "Dell and more. Graded, tested, warranty-backed. Shop "
-                    "Re-Ware online, Australia-wide shipping from WA."
+                    "Refurbished laptops Perth — ex-lease and second-hand "
+                    "ThinkPad, HP and Dell. Graded, tested, warranty-backed. "
+                    "Shop Re-Ware online, Australia-wide shipping from WA."
                 ),
             },
             "Desktops & Mini PCs": {

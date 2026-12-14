@@ -20,7 +20,7 @@ class ProductPublicCategory(models.Model):
         self.ensure_one()
         name = (self.name or "").strip()
         templates = {
-            "Laptops": "Refurbished & Second-Hand Laptops Perth | Re-Ware",
+            "Laptops": "Refurbished Laptops Perth | Second-Hand Laptops | Re-Ware",
             "Desktops & Mini PCs": "Refurbished Desktops & Second-Hand PCs | Re-Ware",
             "Monitors & Displays": "Refurbished Monitors & Displays | Re-Ware Shop",
         }
@@ -33,9 +33,8 @@ class ProductPublicCategory(models.Model):
         name = (self.name or "").strip()
         if name == "Laptops":
             return (
-                "Buy ex-lease and second-hand laptops online — ThinkPad, HP, Dell "
-                "and more. Graded, tested, warranty-backed. Re-Ware Perth, "
-                "Australia-wide delivery."
+                "Buy refurbished laptops in Perth — ex-lease ThinkPad, HP and Dell. "
+                "Graded, tested, warranty-backed. Re-Ware, Australia-wide delivery."
             )
         return (
             f"Shop refurbished and second-hand {name.lower()} at Re-Ware "
