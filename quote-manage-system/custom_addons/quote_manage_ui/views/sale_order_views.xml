@@ -17,6 +17,13 @@
             <xpath expr="//div[@name='button_box']" position="attributes">
                 <attribute name="class">oe_button_box mb-3</attribute>
             </xpath>
+            <xpath expr="//header" position="inside">
+                <button name="action_open_sn_add_wizard"
+                        string="Add by SN"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state not in ('draft', 'sent')"/>
+            </xpath>
         </field>
     </record>
 

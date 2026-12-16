@@ -1,6 +1,6 @@
 {
     'name': '报价管理系统 后台 UI 改善',
-    'version': '1.0.232',
+    'version': '1.0.235',
     'category': 'Hidden',
     'summary': 'Improve the Backend UI of the quote management system',
     'depends': [
@@ -52,6 +52,7 @@
         'views/website_sale_checkout.xml',
         'views/website_sale_templates.xml',
         'views/sale_order_views.xml',
+        'views/sale_order_sn_add_wizard_views.xml',
         'views/product_template_views.xml',
         'views/product_template_shipping_views.xml',
         'views/rw_auspost_parcel_box_views.xml',
@@ -74,6 +75,9 @@
         ],
         'web.assets_backend': [
             'quote_manage_ui/static/src/scss/backend_style.scss',
+            'quote_manage_ui/static/src/js/sn_add_dialog.js',
+            'quote_manage_ui/static/src/js/sn_add_dialog.xml',
+            'quote_manage_ui/static/src/js/sn_add_form_patch.js',
         ],
         'web.assets_frontend': [
             'quote_manage_ui/static/src/scss/style.scss',

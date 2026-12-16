@@ -25,6 +25,28 @@ class SaleOrder(models.Model):
         help="Staff notified: paid website order confirmed.",
     )
 
+    def action_open_sn_add_wizard(self):
+        """Fallback only — backend assets open SnAddDialog without saving.
+
+        Prefer the OWL dialog (sn_add_form_patch.js) so new quotations are not
+        created until the user clicks Save.
+        """
+        self.ensure_one()
+        if self.state not in ("draft", "sent"):
+            raise UserError(
+                _("Products can only be added on quotations (draft or sent).")
+            )
+        return {
+            "type": "ir.actions.act_window",
+            "name": _("Add by SN"),
+            "res_model": "sale.order.sn.add.wizard",
+            "view_mode": "form",
+            "target": "new",
+            "context": {
+                "default_order_id": self.id,
+            },
+        }
+
     def _quote_billing_mandatory_field_names(self, partner):
         """Match website checkout billing rules (+ phone on Re-Ware shop)."""
         country = partner.country_id

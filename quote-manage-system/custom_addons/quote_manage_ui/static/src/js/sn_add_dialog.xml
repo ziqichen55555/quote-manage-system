@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="quote_manage_ui.SnAddDialog">
+        <Dialog title.translate="Add by SN" size="'md'">
+            <div class="mb-2 text-muted">
+                Paste serial numbers — one per line (Excel column OK). Products are added to this form only; save the quotation yourself when ready.
+            </div>
+            <textarea class="form-control" rows="8"
+                      t-model="state.snText"
+                      placeholder="PC04HDCY&#10;PC0MLPES"/>
+            <t t-if="state.resultMessage">
+                <div class="mt-3 alert alert-warning mb-0" role="alert" style="white-space: pre-wrap;" t-esc="state.resultMessage"/>
+            </t>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="onAdd" t-att-disabled="state.busy">
+                    Add products
+                </button>
+                <button class="btn btn-secondary" t-on-click="props.close" t-att-disabled="state.busy">
+                    Cancel
+                </button>
+            </t>
+        </Dialog>
+    </t>
+</templates>
